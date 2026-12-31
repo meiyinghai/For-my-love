@@ -35,9 +35,9 @@
   }
   @keyframes bob { to { transform:translateY(-12px); } }
   .envelope svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
-  .flap { transform-origin:40px 2px; transition:transform .6s steps(6); }
+  .flap { transform-origin:40px 2px; transition:transform .6s ease-in-out; }
   .seal { transition:opacity .3s; }
-  .paper { transition:transform .8s steps(8); }
+  .paper { transition:transform .8s ease-in-out; }
   .open { animation:none; }
   .open .flap { transform:scaleY(-1); }
   .open .seal { opacity:0; }
@@ -64,6 +64,7 @@
   .pets canvas { position:static; width:min(144px,36vw); height:auto; image-rendering:pixelated; animation:bob .8s steps(3) infinite alternate; }
   .pets canvas:last-child { animation-delay:-.8s; }
   #snow { z-index:1; pointer-events:none; }
+  .scene { width:100%; display:flex; flex-direction:column; align-items:center; }
 </style>
 </head>
 <body>
@@ -72,17 +73,16 @@
 
 <div class="scene" id="scene">
   <button class="envelope" id="envelope" aria-label="Open the letter">
-    <svg viewBox="0 0 80 50" shape-rendering="crispEdges">
-      <rect width="80" height="50" fill="#5c0a1c"/>
+    <svg viewBox="0 0 80 50">
+      <rect width="80" height="50" rx="3" fill="#5c0a1c"/>
       <g class="paper">
-        <rect x="8" y="5" width="64" height="40" fill="#fff1e0"/>
-        <path fill="#800020" d="M36 12h3v2h2v-2h3v2h2v4h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2v-4h2z"/>
+        <rect x="8" y="5" width="64" height="40" rx="2" fill="#fff6ea"/>
+        <path fill="#800020" d="M40 21C37 18.5 32 15.5 32 12.5C32 8.5 37.5 8 40 11.5C42.5 8 48 8.5 48 12.5C48 15.5 43 18.5 40 21Z"/>
       </g>
-      <!-- front pocket with stair-step pixel edges -->
-      <path fill="#8e1b36" d="M0 2h4v3h4v3h4v3h4v3h4v3h4v3h4v3h4v3h4v3h8v-3h4v-3h4v-3h4v-3h4v-3h4v-3h4v-3h4v-3h4V5h4V2h4v48H0z"/>
-      <path fill="#a8324a" d="M0 50v-4h6v-3h6v-3h6v-3h6v-3h6v-3h20v3h6v3h6v3h6v3h6v3h6v4z"/>
-      <path class="flap" fill="#b8405a" d="M0 2h80v3h-4v3h-4v3h-4v3h-4v3h-4v3h-4v3h-4v3h-4v3h-4v3h-8v-3h-4v-3h-4v-3h-4v-3h-4v-3h-4v-3h-4v-3H8V8H4V5H0z"/>
-      <path class="seal" fill="#4a0010" d="M35 24h3v2h4v-2h3v2h2v5h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2v-5h2z"/>
+      <path fill="#8e1b36" d="M0 3L40 29L80 3V47Q80 50 77 50H3Q0 50 0 47Z"/>
+      <path fill="#a0283f" d="M1 49L35 27Q40 24 45 27L79 49Q78 50 77 50H3Q2 50 1 49Z"/>
+      <path class="flap" fill="#b23a53" stroke="#c9596f" stroke-width=".4" stroke-linejoin="round" d="M2 1H78Q81 2 78.5 4L43 29Q40 31 37 29L1.5 4Q-1 2 2 1Z"/>
+      <path class="seal" fill="#4a0010" stroke="#d9a066" stroke-width=".7" d="M40 35C37 32.5 32 29.5 32 26.5C32 22.5 37.5 22 40 25.5C42.5 22 48 22.5 48 26.5C48 29.5 43 32.5 40 35Z"/>
     </svg>
   </button>
   <div class="pets">
